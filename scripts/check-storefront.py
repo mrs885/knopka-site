@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import sys
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -22,6 +23,8 @@ INDEX_MARKERS = (
     "var WORKER_BUY",
     "Публичная оферта",
 )
+
+FORBIDDEN_TEXT = re.compile(r"\bVPN\b|ВПН", re.IGNORECASE)
 
 
 class ReferenceParser(HTMLParser):
@@ -76,8 +79,14 @@ def main() -> int:
 
     html_files = sorted(root.rglob("*.html"))
     for document in html_files:
+        text = document.read_text(encoding="utf-8")
+        if FORBIDDEN_TEXT.search(text):
+            errors.append(
+                f"{document.relative_to(root)} contains a forbidden VPN mention"
+            )
+
         parser = ReferenceParser()
-        parser.feed(document.read_text(encoding="utf-8"))
+        parser.feed(text)
         for reference in parser.references:
             target = local_target(root, document, reference)
             if target is not None and not target.exists():

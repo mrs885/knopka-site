@@ -18,8 +18,8 @@ const platformPages = [
   { path: 'windows/index.html', label: 'Windows', className: 'platform-windows', download: expectedDownloads[2] },
 ];
 
-for (const path of ['old_version/index.html', 'old_version/assets/og-image.png', 'old_version/manuals/android.pdf']) {
-  if (!existsSync(fileURLToPath(new URL(path, root)))) throw new Error(`Archive file missing: ${path}`);
+for (const path of ['old_version/index.html', 'old_version/pending.html', 'old_version/found.html', 'old_version/notfound.html', 'old_version/error.html']) {
+  if (!existsSync(fileURLToPath(new URL(path, root)))) throw new Error(`Storefront file missing: ${path}`);
 }
 
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome-stable', headless: true, args: ['--no-sandbox'] });

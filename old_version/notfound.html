@@ -40,10 +40,6 @@
       display: inline-block; background: #00c853; color: #000;
       font-weight: 700; font-size: 16px; padding: 14px 32px;
       border-radius: 12px; text-decoration: none; margin-bottom: 24px;
-      border: none; cursor: pointer; width: 100%;
-    }
-    .btn:disabled {
-      background: #333; color: #666; cursor: not-allowed;
     }
     .support { font-size: 13px; color: #555; }
     .support a { color: #00c853; text-decoration: none; }
@@ -64,14 +60,14 @@
 
 <div class="main">
   <div class="card">
-    <div class="icon" id="status-icon">🔍</div>
-    <h2 id="status-title">Платёж не найден</h2>
-    <p class="sub" id="status-sub">Похоже, оплата ещё не подтверждена. Если вы только что оплатили — нажмите кнопку ниже, мы проверим ещё раз.</p>
+    <div class="icon">🔍</div>
+    <h2>Платёж не найден</h2>
+    <p class="sub">Похоже, оплата не была завершена. Если вы передумали — всё в порядке, можно попробовать снова в любой момент.</p>
 
-    <button class="btn" id="retry-btn" onclick="recheck()">Проверить снова</button>
+    <a class="btn" id="retry-btn" href="/">Попробовать снова</a>
 
-    <p class="support" id="support-msg">
-      Оплатили, но платёж не находится?<br>
+    <p class="support">
+      Оплатили, но страница не обновилась?<br>
       Напишите нам: <a href="mailto:knopka-supp@mail.ru">knopka-supp@mail.ru</a>
     </p>
   </div>
@@ -80,54 +76,15 @@
 <footer>© 2026 КнопкА</footer>
 
 <script>
-  const WORKER = "https://avpn-prod.mrs885.workers.dev";
-  const FETCH_TIMEOUT = 3000;
-
+  // Подставляем device_id в ссылку "Попробовать снова" если он есть в URL
   const params = new URLSearchParams(window.location.search);
   const deviceId = params.get("device_id");
-
-  async function fetchWithTimeout(url, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      return await fetch(url, { signal: controller.signal });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function recheck() {
-    if (!deviceId) return;
-
-    const btn   = document.getElementById("retry-btn");
-    const icon  = document.getElementById("status-icon");
-    const title = document.getElementById("status-title");
-    const sub   = document.getElementById("status-sub");
-
-    btn.disabled = true;
-    btn.textContent = "Проверяем…";
-    icon.textContent = "⏳";
-
-    try {
-      const resp = await fetchWithTimeout(
-        `${WORKER}/api/payment/today?device_id=${encodeURIComponent(deviceId)}`,
-        FETCH_TIMEOUT
-      );
-      const data = await resp.json();
-
-      if (data.found) {
-        window.location.href = "/found.html?device_id=" + encodeURIComponent(deviceId);
-        return;
-      }
-    } catch (e) {
-      // fetch завис или сеть недоступна
-    }
-
-    icon.textContent = "🔍";
-    title.textContent = "Платёж пока не найден";
-    sub.textContent = "Платёж ещё не подтверждён банком. Подождите немного и попробуйте ещё раз. Если вы не совершали оплату — можете закрыть эту страницу.";
-    btn.disabled = false;
-    btn.textContent = "Проверить снова";
+  const apiBase = (params.get("api_base") || "https://avpn-prod.mrs885.workers.dev").replace(/\/$/, "");
+  if (deviceId) {
+    const retryUrl = new URL("/", window.location.origin);
+    retryUrl.searchParams.set("device_id", deviceId);
+    retryUrl.searchParams.set("api_base", apiBase);
+    document.getElementById("retry-btn").href = retryUrl.toString();
   }
 </script>
 
