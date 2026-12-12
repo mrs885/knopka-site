@@ -29,6 +29,17 @@ INDEX_MARKERS = (
     "Публичная оферта",
 )
 
+PAGE_MARKERS = {
+    "pending.html": (
+        "/api/payment/today?device_id=",
+        'resultUrl("/found.html")',
+        'resultUrl("/notfound.html")',
+    ),
+    "found.html": ("Платёж найден", "Обновить статус подписки"),
+    "notfound.html": ('id="retry-btn"', "Платёж не найден", "api_base"),
+    "error.html": ("Что-то пошло не так", "payment_create_failed"),
+}
+
 FORBIDDEN_TEXT = re.compile(r"\bVPN\b|ВПН", re.IGNORECASE)
 
 
@@ -81,6 +92,15 @@ def main() -> int:
         for marker in INDEX_MARKERS:
             if marker not in index_text:
                 errors.append(f"index.html is missing marker: {marker}")
+
+    for relative, markers in PAGE_MARKERS.items():
+        path = root / relative
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for marker in markers:
+            if marker not in text:
+                errors.append(f"{relative} is missing payment-flow marker: {marker}")
 
     html_files = sorted(root.rglob("*.html"))
     for document in html_files:

@@ -77,7 +77,6 @@
       text-transform: uppercase;
     }
     .device-field input:focus { border-color: #00c853; outline: 2px solid rgba(0, 200, 83, 0.18); }
-    .device-field .hint { color: #666; font-size: 12px; margin-top: 8px; }
 
     .payment-options { display: grid; gap: 12px; }
 
@@ -156,9 +155,7 @@
         spellcheck="false"
         pattern="[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
         placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-        aria-describedby="device-id-hint"
       >
-      <p class="hint" id="device-id-hint">Если оставить поле пустым, будет использован Device ID по умолчанию.</p>
     </div>
 
     <div class="payment-options">
