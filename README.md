@@ -16,6 +16,13 @@ storefront после push в `main`. Ручная публикация дост
 payment URL builder, все локальные ссылки в HTML и отсутствие терминов
 `VPN`/`ВПН`.
 
+Storefront показывает единый payment form: Device ID из query-параметра можно
+изменить вручную, а пустое поле использует настроенный fallback ID. Три периода
+ведут на server-owned `/buy`: месяц без `months`, 3 месяца с `months=3`, год с
+`months=12`. При прямом заходе используется PROD proxy
+`https://proxy.onlinedesk.online:8443`; переданный приложением `api_base` имеет
+приоритет.
+
 Локальная проверка storefront:
 
 ```bash

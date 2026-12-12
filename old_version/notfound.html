@@ -79,7 +79,7 @@
   // Подставляем device_id в ссылку "Попробовать снова" если он есть в URL
   const params = new URLSearchParams(window.location.search);
   const deviceId = params.get("device_id");
-  const apiBase = (params.get("api_base") || "https://avpn-prod.mrs885.workers.dev").replace(/\/$/, "");
+  const apiBase = (params.get("api_base") || "https://proxy.onlinedesk.online:8443").replace(/\/$/, "");
   if (deviceId) {
     const retryUrl = new URL("/", window.location.origin);
     retryUrl.searchParams.set("device_id", deviceId);

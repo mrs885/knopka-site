@@ -60,45 +60,37 @@
 
     .plan {
       background: #161616; border: 1px solid #00c853; border-radius: 16px;
-      padding: 40px 32px; display: inline-block; min-width: 280px;
+      padding: 36px 32px; display: inline-block; width: min(100%, 520px);
     }
     .plan .name {
       font-size: 14px; font-weight: 600; color: #00c853;
       text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;
     }
-    .plan .price { font-size: 52px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 4px; }
-    .plan .price-sub { font-size: 14px; color: #777; margin-bottom: 28px; }
-    .plan ul { list-style: none; text-align: left; margin-bottom: 32px; }
-    .plan ul li { padding: 6px 0; font-size: 15px; color: #ccc; }
-    .plan ul li::before { content: "✓ "; color: #00c853; font-weight: 700; }
+    .plan h3 { font-size: 24px; color: #fff; margin-bottom: 8px; }
+    .plan-intro { color: #999; font-size: 14px; margin-bottom: 24px; }
+
+    .device-field { text-align: left; margin-bottom: 20px; }
+    .device-field label { display: block; color: #ccc; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .device-field input {
+      width: 100%; background: #0d0d0d; color: #fff; border: 1px solid #333;
+      border-radius: 10px; padding: 13px 14px; font: inherit; font-size: 14px;
+      text-transform: uppercase;
+    }
+    .device-field input:focus { border-color: #00c853; outline: 2px solid rgba(0, 200, 83, 0.18); }
+    .device-field .hint { color: #666; font-size: 12px; margin-top: 8px; }
+
+    .payment-options { display: grid; gap: 12px; }
 
     .btn-pay {
-      display: inline-block; background: #00c853; color: #000;
-      font-size: 16px; font-weight: 700; padding: 14px 40px;
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px;
+      background: #00c853; color: #000; padding: 14px 18px;
       border-radius: 10px; text-decoration: none; transition: opacity 0.2s;
-      cursor: pointer; border: none; width: 100%; text-align: center;
+      cursor: pointer; width: 100%; text-align: left;
     }
     .btn-pay:hover { opacity: 0.85; }
-
-    /* Блок "нет device_id" */
-    .no-app {
-      text-align: center; padding: 48px 24px 64px; display: none;
-    }
-    .no-app-card {
-      background: #161616; border: 1px solid #222; border-radius: 16px;
-      padding: 40px 32px; display: inline-block; max-width: 400px; width: 100%;
-    }
-    .no-app-card .icon-big { font-size: 48px; margin-bottom: 16px; }
-    .no-app-card h3 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; }
-    .no-app-card p { font-size: 15px; color: #888; margin-bottom: 24px; line-height: 1.6; }
-    .btn-tf {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; color: #000; font-size: 15px; font-weight: 700;
-      padding: 14px 32px; border-radius: 10px; text-decoration: none;
-      transition: opacity 0.2s; margin-bottom: 16px;
-    }
-    .btn-tf:hover { opacity: 0.85; }
-    .no-app-hint { font-size: 13px; color: #555; }
+    .btn-pay .period { font-size: 16px; font-weight: 800; }
+    .btn-pay .amount { grid-row: span 2; font-size: 18px; font-weight: 800; }
+    .btn-pay .discount { font-size: 12px; font-weight: 600; opacity: 0.72; }
 
     .how {
       background: #111; border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e;
@@ -145,35 +137,47 @@
   <h2>Безопасность и <span>конфиденциальность</span> в сети</h2>
 </section>
 
-<!-- Блок оплаты (показывается если есть device_id) -->
+<!-- Единый блок оплаты -->
 <section class="pricing" id="pricing">
   <div class="plan">
-    <div class="name">Тариф</div>
-    <div class="price">300 ₽</div>
-    <div class="price-sub">за 30 дней</div>
-    <ul>
-      <li>Полный доступ к сервису</li>
-      <li>Шифрование всего трафика</li>
-      <li>Умная маршрутизация</li>
-      <li>Поддержка iOS 16+</li>
-      <li>Активация сразу после оплаты</li>
-    </ul>
-    <!-- href заполняется через JS -->
-    <a class="btn-pay" id="btn-pay" href="#">Оплатить 300 ₽</a>
-  </div>
-</section>
+    <div class="name">Продление доступа</div>
+    <h3>Выберите период</h3>
+    <p class="plan-intro">Укажите Device ID устройства, для которого нужно продлить доступ.</p>
 
-<!-- Блок "скачай приложение" (показывается если нет device_id) -->
-<section class="no-app" id="no-app">
-  <div class="no-app-card">
-    <div class="icon-big">📱</div>
-    <h3>Нужно приложение</h3>
-    <p>Чтобы купить подписку, сначала установите приложение КнопкА. Ссылка для оплаты появится в настройках.</p>
-    <a class="btn-tf" id="btn-tf" href="https://testflight.apple.com/join/66AbtsBG" target="_blank">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Скачать через TestFlight
-    </a>
-    <p class="no-app-hint">Требуется iOS 16.0 или новее</p>
+    <div class="device-field">
+      <label for="device-id">Device ID</label>
+      <input
+        id="device-id"
+        name="device_id"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        pattern="[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}"
+        placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+        aria-describedby="device-id-hint"
+      >
+      <p class="hint" id="device-id-hint">Если оставить поле пустым, будет использован Device ID по умолчанию.</p>
+    </div>
+
+    <div class="payment-options">
+      <a class="btn-pay" data-months="1" href="#">
+        <span class="period">Продлить на месяц</span>
+        <strong class="amount">300 ₽</strong>
+        <span class="discount">30 дней</span>
+      </a>
+      <a class="btn-pay" data-months="3" href="#">
+        <span class="period">Продлить на 3 месяца</span>
+        <strong class="amount">765 ₽</strong>
+        <span class="discount">Скидка 15%</span>
+      </a>
+      <a class="btn-pay" data-months="12" href="#">
+        <span class="period">Продлить на год</span>
+        <strong class="amount">2520 ₽</strong>
+        <span class="discount">Скидка 30%</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -215,9 +219,9 @@
 <section class="how" id="how">
   <h2>Как начать пользоваться</h2>
   <div class="steps">
-    <div class="step"><div class="num">1</div><p>Скачай приложение КнопкА через TestFlight</p></div>
-    <div class="step"><div class="num">2</div><p>В приложении откройте Настройки → нажмите «Продлить»</p></div>
-    <div class="step"><div class="num">3</div><p>Оплати картой или через СБП — 300 ₽ за 30 дней</p></div>
+    <div class="step"><div class="num">1</div><p>Укажите Device ID устройства или оставьте поле пустым</p></div>
+    <div class="step"><div class="num">2</div><p>Выберите период продления</p></div>
+    <div class="step"><div class="num">3</div><p>Оплатите картой или через СБП</p></div>
     <div class="step"><div class="num">4</div><p>Вернитесь в приложение и нажмите «Обновить статус»</p></div>
   </div>
 </section>
@@ -236,7 +240,7 @@
   <h3>2. Предмет договора</h3>
   <p>Исполнитель обязуется предоставить Заказчику доступ к сервису сетевой безопасности КнопкА — программному обеспечению для iOS, обеспечивающему шифрование интернет-трафика и защиту сетевого соединения.</p>
   <h3>3. Тарифы и оплата</h3>
-  <p>Стоимость доступа составляет <strong>300 рублей</strong> за 30 (тридцать) календарных дней.</p>
+  <p>Стоимость доступа составляет <strong>300 рублей</strong> за 30 (тридцать) календарных дней, <strong>765 рублей</strong> за 3 месяца с учётом скидки 15% или <strong>2520 рублей</strong> за 12 месяцев с учётом скидки 30%.</p>
   <p>Оплата производится единовременно через платёжный сервис ЮKassa. Доступ активируется автоматически после подтверждения платежа.</p>
   <h3>4. Порядок предоставления услуг</h3>
   <p>После успешной оплаты доступ активируется в течение нескольких минут. Статус отображается в приложении — нажмите «Обновить статус подписки» в настройках.</p>
@@ -289,28 +293,68 @@
 
 <script>
   (function() {
+    var DEFAULT_DEVICE_ID = "A481A059-CDC8-424A-A5C4-9004794C9152";
     var TF_LINK    = "https://testflight.apple.com/join/66AbtsBG"; // TODO: заменить на реальную ссылку
 
     var params   = new URLSearchParams(window.location.search);
-    var deviceId = params.get("device_id");
-    var apiBase  = params.get("api_base") || "https://avpn-prod.mrs885.workers.dev";
-    var WORKER_BUY = apiBase.replace(/\/$/, "") + "/buy";
+    var deviceIdFromUrl = params.get("device_id");
+    var apiBase = normalizeApiBase(params.get("api_base"));
     var UUID_RE  = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    var deviceInput = document.getElementById("device-id");
+    var paymentLinks = Array.from(document.querySelectorAll(".btn-pay[data-months]"));
 
     // Логотип в шапке всегда ведёт на TestFlight
     document.getElementById("hdr-link").href = TF_LINK;
 
-    if (deviceId && UUID_RE.test(deviceId)) {
-      // Пришёл из приложения — показываем кнопку оплаты
-      var btn = document.getElementById("btn-pay");
-      btn.href = WORKER_BUY + "?device_id=" + encodeURIComponent(deviceId);
-    } else {
-      // Зашёл напрямую — прячем блок оплаты, показываем блок TestFlight
-      document.getElementById("pricing").style.display = "none";
-      var noApp = document.getElementById("no-app");
-      noApp.style.display = "block";
-      document.getElementById("btn-tf").href = TF_LINK;
+    if (deviceIdFromUrl) {
+      deviceInput.value = deviceIdFromUrl.toUpperCase();
     }
+
+    function normalizeApiBase(value) {
+      try {
+        var parsed = new URL(value || "https://proxy.onlinedesk.online:8443");
+        if (parsed.protocol !== "https:") throw new Error("unsupported protocol");
+        return parsed.origin;
+      } catch (_) {
+        return "https://proxy.onlinedesk.online:8443";
+      }
+    }
+
+    function selectedDeviceId() {
+      var entered = deviceInput.value.trim();
+      return entered || DEFAULT_DEVICE_ID;
+    }
+
+    function paymentUrl(months) {
+      var target = new URL("/buy", apiBase + "/");
+      target.searchParams.set("device_id", selectedDeviceId());
+      if (months !== "1") target.searchParams.set("months", months);
+      target.searchParams.set("api_base", apiBase);
+      return target.toString();
+    }
+
+    function updatePaymentLinks() {
+      var entered = deviceInput.value.trim();
+      var valid = !entered || UUID_RE.test(entered);
+      deviceInput.setCustomValidity(valid ? "" : "Введите Device ID в формате UUID или оставьте поле пустым.");
+      paymentLinks.forEach(function(link) {
+        link.href = valid ? paymentUrl(link.dataset.months) : "#";
+        link.setAttribute("aria-disabled", valid ? "false" : "true");
+      });
+    }
+
+    deviceInput.addEventListener("input", updatePaymentLinks);
+    paymentLinks.forEach(function(link) {
+      link.addEventListener("click", function(event) {
+        updatePaymentLinks();
+        if (!deviceInput.checkValidity()) {
+          event.preventDefault();
+          deviceInput.reportValidity();
+        }
+      });
+    });
+
+    updatePaymentLinks();
   })();
 </script>
 

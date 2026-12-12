@@ -19,8 +19,13 @@ REQUIRED_FILES = (
 )
 
 INDEX_MARKERS = (
-    'id="btn-pay"',
-    "var WORKER_BUY",
+    'id="device-id"',
+    'data-months="1"',
+    'data-months="3"',
+    'data-months="12"',
+    'var DEFAULT_DEVICE_ID = "A481A059-CDC8-424A-A5C4-9004794C9152"',
+    "765 ₽",
+    "2520 ₽",
     "Публичная оферта",
 )
 

@@ -70,7 +70,7 @@
 
   const params = new URLSearchParams(window.location.search);
   const deviceId = params.get("device_id");
-  const apiBase = (params.get("api_base") || "https://avpn-prod.mrs885.workers.dev").replace(/\/$/, "");
+  const apiBase = (params.get("api_base") || "https://proxy.onlinedesk.online:8443").replace(/\/$/, "");
 
   function resultUrl(path) {
     const target = new URL(path, window.location.origin);
