@@ -1,16 +1,25 @@
 # knopka-site
 КнопкА — сервис сетевой безопасности
 
-GitHub Pages публикует новый Design2.0 landing из корневых `index.html`,
-`styles.css` и `assets/`. Предыдущая опубликованная версия сохранена в
-`old_version/` вместе с её assets, manuals и status pages.
+GitHub Pages публикует storefront из `old_version/` как корень сайта
+`knopka.onlinedesk.online`. В artifact также добавляются корневой `CNAME` и
+`.nojekyll`. Design2.0 остаётся в корне репозитория и не попадает на домен
+магазина.
 
-Обычные push в `main` не публикуют сайт. Production deploy запускается вручную
-в GitHub Actions: **Deploy GitHub Pages → Run workflow**. В поле `ref` можно
-указать `main`, тег или конкретный commit SHA. Workflow сначала извлекает
-выбранную ревизию, затем целиком публикует её как GitHub Pages artifact.
+Изменения в `old_version/`, `CNAME` или самом workflow автоматически публикуют
+storefront после push в `main`. Ручная публикация доступна в GitHub Actions:
+**Deploy Storefront to GitHub Pages → Run workflow**. В поле `ref` можно
+указать `main`, тег или конкретный commit SHA. Перед сборкой workflow проверяет
+наличие главной страницы, payment-status страниц, кнопки оплаты, оферты и
+payment URL builder, а также все локальные ссылки в HTML.
 
-Проверка корневой сборки:
+Локальная проверка storefront:
+
+```bash
+python3 scripts/check-storefront.py old_version
+```
+
+Проверка Design2.0, который остаётся в корне репозитория:
 
 ```bash
 node root-check.mjs

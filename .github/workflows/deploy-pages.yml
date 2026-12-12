@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Deploy Storefront to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -12,6 +12,8 @@ on:
     branches:
       - main
     paths:
+      - old_version/**
+      - CNAME
       - .github/workflows/deploy-pages.yml
 
 permissions:
@@ -25,7 +27,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Publish selected revision
+    name: Publish old_version storefront
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -53,10 +55,27 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload static site
+      - name: Validate storefront source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s CNAME
+          python3 scripts/check-storefront.py old_version
+
+      - name: Assemble storefront artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp -a old_version/. _site/
+          cp CNAME _site/CNAME
+          touch _site/.nojekyll
+          python3 scripts/check-storefront.py _site
+
+      - name: Upload storefront artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy Pages
         id: deployment
