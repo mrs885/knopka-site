@@ -10,5 +10,6 @@ if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
 fi
 
 scripts/build-main-site.sh
-npx wrangler deploy --config wrangler-main-site.toml --message "knopka-site $(git rev-parse --short HEAD)"
-
+npx --yes wrangler@4.173.1 deploy \
+  --config wrangler-main-site.toml \
+  --message "knopka-site $(git rev-parse --short HEAD)"
