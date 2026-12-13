@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('./', import.meta.url);
 const expectedDownloads = [
-  'https://storage.yandexcloud.net/knopka/knopka-2.9.apk',
+  'https://storage.yandexcloud.net/knopka/knopka-2.10.apk',
   'https://testflight.apple.com/join/66AbtsBG',
-  'https://storage.yandexcloud.net/knopka/Knopka-Setup-3.1.3.exe',
-  'https://storage.yandexcloud.net/knopka/KnopkA-101.dmg',
+  'https://storage.yandexcloud.net/knopka/Knopka-Setup-3.1.4.exe',
+  'https://storage.yandexcloud.net/knopka/KnopkA-104.dmg',
 ];
 
 const platformPages = [
@@ -54,7 +54,7 @@ try {
     }));
     const minimumGap = width <= 700 ? 16 : 24;
     if (result.width !== width || result.scrollWidth > width || result.brokenImages.length || result.missingAnchors.length || errors.length ||
-        result.socialMeta.ogTitle !== 'КнопкА — стабильный ВПН' || result.socialMeta.ogImage !== 'https://knopka.onlinedesk.online/assets/app-button-black-a.png' || result.socialMeta.twitterCard !== 'summary' || result.socialMeta.twitterImage !== result.socialMeta.ogImage || result.stylesheet !== 'styles.css?v=20261103-5' ||
+        result.socialMeta.ogTitle !== 'КнопкА — стабильный ВПН' || result.socialMeta.ogImage !== 'https://knopkavpn.onlinedesk.online/assets/app-button-black-a.png' || result.socialMeta.twitterCard !== 'summary' || result.socialMeta.twitterImage !== result.socialMeta.ogImage || result.stylesheet !== 'styles.css?v=20261103-5' ||
         JSON.stringify(result.downloads) !== JSON.stringify(expectedDownloads) ||
         result.breadcrumb.length !== 0 || result.breadcrumbCurrent || result.breadcrumbSlots !== 0 ||
         result.platformLinks.length !== 0 || result.platformNavs !== 0 || result.obsoleteRegistrationCopy || result.unrestrictedTrialCopy !== 4 ||

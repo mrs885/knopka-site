@@ -29,8 +29,20 @@ Storefront показывает единый payment form: Device ID из query-
 python3 scripts/check-storefront.py old_version
 ```
 
-Проверка Design2.0, который остаётся в корне репозитория:
+Основной Design2.0 публикуется независимо на Cloudflare Workers Static Assets:
+
+`https://knopkavpn.onlinedesk.online/`
+
+Сборка включает только root landing, platform pages, manuals и assets. Магазин
+из `old_version/` в этот artifact не попадает. Проверка и сборка:
 
 ```bash
-node root-check.mjs
+scripts/build-main-site.sh
+```
+
+Публикация выполняется отдельной командой и требует Workers/DNS deploy token в
+окружении; секрет в репозитории не хранится:
+
+```bash
+CLOUDFLARE_API_TOKEN=... scripts/deploy-main-site.sh
 ```

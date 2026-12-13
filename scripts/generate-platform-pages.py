@@ -3,12 +3,14 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_ORIGIN = "https://knopkavpn.onlinedesk.online"
 
 
 @dataclass(frozen=True)
@@ -58,7 +60,7 @@ PLATFORMS = (
 
 
 def replace_meta(html: str, platform: Platform) -> str:
-    url = f"https://knopka.onlinedesk.online/{platform.slug}/"
+    url = f"{PUBLIC_ORIGIN}/{platform.slug}/"
     html = re.sub(r"<title>.*?</title>", f"<title>{platform.title}</title>", html, count=1)
     html = re.sub(
         r'(<meta property="og:url" content=")[^"]*(">)',
@@ -244,12 +246,26 @@ def generate(platform: Platform, source: str) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if generated pages are stale")
+    args = parser.parse_args()
     source = (ROOT / "index.html").read_text(encoding="utf-8")
+    stale: list[Path] = []
     for platform in PLATFORMS:
         output = ROOT / platform.slug / "index.html"
-        output.parent.mkdir(exist_ok=True)
-        output.write_text(generate(platform, source), encoding="utf-8")
-        print(output.relative_to(ROOT))
+        generated = generate(platform, source)
+        if args.check:
+            if not output.is_file() or output.read_text(encoding="utf-8") != generated:
+                stale.append(output.relative_to(ROOT))
+        else:
+            output.parent.mkdir(exist_ok=True)
+            output.write_text(generated, encoding="utf-8")
+            print(output.relative_to(ROOT))
+    if stale:
+        names = ", ".join(str(path) for path in stale)
+        raise SystemExit(f"Generated platform pages are stale: {names}")
+    if args.check:
+        print("Generated platform pages are current")
 
 
 if __name__ == "__main__":
