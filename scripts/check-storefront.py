@@ -34,9 +34,17 @@ PAGE_MARKERS = {
         "/api/payment/today?device_id=",
         'resultUrl("/found.html")',
         'resultUrl("/notfound.html")',
+        "MAX_WAIT_MS = 120000",
+        'cache: "no-store"',
     ),
     "found.html": ("Платёж найден", "Обновить статус подписки"),
-    "notfound.html": ('id="retry-btn"', "Платёж не найден", "api_base"),
+    "notfound.html": (
+        'id="retry-btn"',
+        "Подтверждение платежа задерживается",
+        "/api/payment/today?device_id=",
+        'resultUrl("/found.html")',
+        'resultUrl("/pending.html")',
+    ),
     "error.html": ("Что-то пошло не так", "payment_create_failed"),
 }
 

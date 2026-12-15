@@ -61,6 +61,7 @@ jobs:
           set -euo pipefail
           test -s CNAME
           python3 scripts/check-storefront.py old_version
+          node scripts/payment-flow.test.mjs
 
       - name: Assemble storefront artifact
         shell: bash
