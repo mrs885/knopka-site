@@ -74,7 +74,7 @@ jobs:
           python3 scripts/check-storefront.py _site
 
       - name: Upload storefront artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
